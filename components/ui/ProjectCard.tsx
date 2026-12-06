@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Link from 'next/link'
 import { useState } from 'react'
 import type { Project } from '@/lib/data'
 import { cn } from '@/lib/utils'
@@ -12,6 +13,9 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project, index }: ProjectCardProps) {
   const [isHovered, setIsHovered] = useState(false)
+  // A separate "Try Demo" button only when the demo lives at a different URL than the site
+  const showDemoButton = !!project.demo && project.demo !== project.live
+  const liveLabel = project.demo && !showDemoButton ? 'Live + Demo' : 'Live'
 
   return (
     <motion.div
@@ -37,10 +41,28 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
         }}
       />
 
-      <div className="relative z-10">
+      {/* Stretched link: the whole card opens the project page */}
+      <Link
+        href={`/projects/${project.id}`}
+        aria-label={`View ${project.title} details`}
+        className="absolute inset-0 z-[5] rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+      />
+
+      {/* Content sits above the link but lets clicks pass through (except the action links) */}
+      <div className="relative z-10 pointer-events-none">
         {/* Header */}
         <div className="flex justify-between items-start mb-6">
-          <span className="text-4xl">{project.icon}</span>
+          <div className="flex items-center gap-3">
+            <span className="text-4xl">{project.icon}</span>
+            {project.demo && (
+              <span
+                className="px-2.5 py-1 text-[11px] font-medium tracking-wide rounded-full border"
+                style={{ color: project.color, borderColor: `${project.color}60`, backgroundColor: `${project.color}15` }}
+              >
+                ● Interactive demo
+              </span>
+            )}
+          </div>
           <svg
             className="w-6 h-6 text-text-muted group-hover:text-foreground group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300"
             fill="none"
@@ -58,7 +80,13 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
 
         {/* Content */}
         <h3 className="text-2xl font-bold mb-3 text-foreground">{project.title}</h3>
-        <p className="text-text-muted mb-6 line-clamp-2">{project.description}</p>
+        <p className="text-text-muted mb-2 line-clamp-2">{project.description}</p>
+        <p
+          className="text-sm font-medium mb-6 inline-flex items-center gap-1 transition-transform group-hover:translate-x-1"
+          style={{ color: project.color }}
+        >
+          Read more <span aria-hidden>→</span>
+        </p>
 
         {/* Tech tags */}
         <div className="flex flex-wrap gap-2">
@@ -73,14 +101,14 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
         </div>
 
         {/* Links */}
-        {(project.github || project.live) && (
+        {(project.github || project.live || project.demo) && (
           <div className="flex gap-4 mt-6 pt-6 border-t border-border">
             {project.github && (
               <a
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-text-muted hover:text-foreground transition-colors flex items-center gap-1"
+                className="pointer-events-auto text-sm text-text-muted hover:text-foreground transition-colors flex items-center gap-1"
                 onClick={(e) => e.stopPropagation()}
               >
                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -94,13 +122,29 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
                 href={project.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-text-muted hover:text-foreground transition-colors flex items-center gap-1"
+                className="pointer-events-auto text-sm text-text-muted hover:text-foreground transition-colors flex items-center gap-1"
                 onClick={(e) => e.stopPropagation()}
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>
-                Live
+                {liveLabel}
+              </a>
+            )}
+            {showDemoButton && (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pointer-events-auto text-sm font-medium transition-opacity hover:opacity-80 flex items-center gap-1"
+                style={{ color: project.color }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Try Demo
               </a>
             )}
           </div>

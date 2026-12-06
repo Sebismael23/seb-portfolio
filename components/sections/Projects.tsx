@@ -14,7 +14,8 @@ export default function Projects() {
       <div className="max-w-7xl mx-auto">
         <SectionHeader label="FEATURED WORK" title="Selected Projects" />
 
-        <div className="grid md:grid-cols-2 gap-6">
+        {/* Auto-fit grid: columns adapt to the number of projects and screen width (no manual changes needed) */}
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-6">
           {featuredProjects.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
