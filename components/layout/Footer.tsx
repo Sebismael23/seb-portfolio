@@ -16,18 +16,24 @@ export default function Footer() {
             viewport={{ once: true }}
             className="text-sm text-foreground"
           >
-            © {currentYear} {personalInfo.name}. All rights reserved.
+            © {currentYear} {personalInfo.fullName}. All rights reserved.
           </motion.p>
 
-          <motion.p
+          <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-sm text-gray-900 dark:text-gray-100"
+            className="flex items-center gap-5 text-sm text-text-muted"
           >
-            Built with passion & caffeine
-          </motion.p>
+            <span>Designed &amp; built by me with Next.js</span>
+            <a href={personalInfo.social.github} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">
+              GitHub
+            </a>
+            <a href={personalInfo.social.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">
+              LinkedIn
+            </a>
+          </motion.div>
         </div>
       </div>
     </footer>

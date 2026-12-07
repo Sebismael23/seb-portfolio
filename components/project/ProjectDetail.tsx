@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import type { Project } from '@/lib/data'
+import ProjectGallery from '@/components/project/ProjectGallery'
 
 interface ProjectDetailProps {
   project: Project
@@ -94,6 +95,9 @@ export default function ProjectDetail({ project, prev, next }: ProjectDetailProp
           </div>
         </div>
       </motion.header>
+
+      {/* Screenshots (renders nothing if project has 0 images) */}
+      <ProjectGallery images={project.images} accentColor={color} projectTitle={project.title} />
 
       <div className="grid lg:grid-cols-[1fr_300px] gap-12">
         <div className="space-y-12">

@@ -50,6 +50,23 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
 
       {/* Content sits above the link but lets clicks pass through (except the action links) */}
       <div className="relative z-10 pointer-events-none">
+        {/* Optional cover screenshot (skipped cleanly when a project has 0 images) */}
+        {project.images && project.images.length > 0 && (
+          <div className="relative -mx-8 -mt-8 mb-6 aspect-[16/9] overflow-hidden border-b border-border bg-surface/40">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={project.images[0].src}
+              alt={project.images[0].alt}
+              className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            />
+            {project.images.length > 1 && (
+              <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 text-[11px] font-mono rounded-full bg-black/70 text-white backdrop-blur-sm">
+                +{project.images.length - 1} more
+              </span>
+            )}
+          </div>
+        )}
+
         {/* Header */}
         <div className="flex justify-between items-start mb-6">
           <div className="flex items-center gap-3">

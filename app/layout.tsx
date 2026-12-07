@@ -17,18 +17,19 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteMetadata.url),
   title: siteMetadata.title,
   description: siteMetadata.description,
   keywords: siteMetadata.keywords,
-  authors: [{ name: 'Seb' }],
-  creator: 'Seb',
+  authors: [{ name: 'Sebastien Ismael' }],
+  creator: 'Sebastien Ismael',
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: siteMetadata.url,
     title: siteMetadata.title,
     description: siteMetadata.description,
-    siteName: siteMetadata.title,
+    siteName: 'Sebastien Ismael',
   },
   twitter: {
     card: 'summary_large_image',

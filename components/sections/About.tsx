@@ -84,10 +84,13 @@ export default function About() {
                     <span className="text-accent-blue">location</span>: {personalInfo.location}
                   </p>
                   <p>
+                    <span className="text-accent-blue">education</span>: CS grad, UVU ({personalInfo.graduated})
+                  </p>
+                  <p>
                     <span className="text-accent-purple">focus</span>: {personalInfo.title}
                   </p>
                   <p>
-                    <span className="text-green-400">status</span>: Building Project and Growing
+                    <span className="text-green-400">status</span>: Building projects & growing
                   </p>
                 </div>
               </div>

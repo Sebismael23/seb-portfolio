@@ -6,6 +6,7 @@ import Button from '@/components/ui/Button'
 
 const socialLinks = [
   { name: 'LinkedIn', href: personalInfo.social.linkedin },
+  { name: 'GitHub', href: personalInfo.social.github },
 ]
 
 export default function Contact() {
