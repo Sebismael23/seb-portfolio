@@ -41,10 +41,10 @@ export default function OpenGraphImage() {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-          <div style={{ fontSize: 78, fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.05 }}>
+          <div style={{ display: 'flex', fontSize: 78, fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.05 }}>
             {personalInfo.fullName}
           </div>
-          <div style={{ fontSize: 30, color: '#94a3b8', maxWidth: '880px', lineHeight: 1.35 }}>
+          <div style={{ display: 'flex', fontSize: 30, color: '#94a3b8', maxWidth: '880px', lineHeight: 1.35 }}>
             {personalInfo.tagline}
           </div>
         </div>
@@ -55,6 +55,7 @@ export default function OpenGraphImage() {
               <div
                 key={name}
                 style={{
+                  display: 'flex',
                   padding: '10px 20px',
                   borderRadius: '9999px',
                   border: '1px solid rgba(148, 163, 184, 0.28)',
@@ -67,8 +68,8 @@ export default function OpenGraphImage() {
               </div>
             ))}
           </div>
-          <div style={{ fontSize: 20, color: '#64748b' }}>
-            {personalInfo.location} · {personalInfo.university}
+          <div style={{ display: 'flex', fontSize: 20, color: '#64748b' }}>
+            {`${personalInfo.location} · ${personalInfo.university}`}
           </div>
         </div>
       </div>
